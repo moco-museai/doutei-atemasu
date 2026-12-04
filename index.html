@@ -225,7 +225,7 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <h1>童貞かどうか、<br><span class="accent">当てます。</span></h1>
 <p class="lead">
 直接は聞きません。休日の過ごし方、女の子との距離感、そして<strong>「女の子の現実を知っているか」</strong>——。
-そういう、ふわっとした質問を4つと、最後に急な本題を1つ出すだけです。
+そういう、最初に1つ当ててから、ふわっとした質問を3つ、最後に急な本題を1つ出すだけです。
 でも、答え終わる頃にはだいたい分かります。
 </p>
 
@@ -240,7 +240,7 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 
 <div class="examples" aria-hidden="true">
 <span class="chip">女の子もオナラをする？</span>
-<span class="chip">顔が近すぎて目を閉じたことがある？</span>
+<span class="chip">あなたは18歳未満だ</span>
 <span class="chip">バレンタインにチョコを貰った？</span>
 <span class="chip">告白されたことがある？</span>
 </div>
@@ -312,6 +312,13 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 // score: プラス = 童貞寄り / マイナス = 童貞じゃない寄り
 var QUESTIONS = [
 {
+q: "あなたは18歳未満だ",
+sub: "まず、あなたについて当てます。当たってますか？",
+gate: true,
+a: { t: "当たってる。18歳未満だ", s: "正直に答えます", score: 0, react: "当たってましたね。では、ここまでです。", ev: "18歳未満だと答えた"},
+b: { t: "違う。18歳以上だ", s: "大人の側です", score: 0, react: "分かりました。では続けます。", ev: "18歳以上だと答えた"}
+},
+{
 q: "バレンタインデーに、チョコを貰ったことがある？",
 sub: "まずは、なんとなく聞いてみます。本命かどうかは、まだ聞きません。",
 a: { t: "ない。義理すらない", s: "2月14日は普通の日だった", score: 5, react: "2月14日が普通の日、か…。", ev: "バレンタインにチョコを貰ったことがない"},
@@ -328,12 +335,6 @@ q: "「女の子はオナラをしない」——本気でそう思ってる？"
 sub: "なんとなく、イメージの話です。",
 a: { t: "…え、するの？", s: "今、初めて知った顔をしている", score: 6, react: "…その反応、メモしておきます。", ev: "女の子もオナラをすることを知らなかった"},
 b: { t: "するよ。当たり前じゃん", s: "人間だもの。ゲップもする", score: -6, react: "現実を知ってる答え方ですね。", ev: "女の子もオナラをする、という現実を知っている"}
-},
-{
-q: "顔が近すぎて、思わず目を閉じたことがある？",
-sub: "…何の話か、分かりますか？",
-a: { t: "ない。何の話？", s: "近づく場面がまず思い浮かばない", score: 6, react: "「何の話？」か…。ふわっとしてきました。", ev: "顔が近づいて目を閉じるような場面を経験していない"},
-b: { t: "ある", s: "あれは焦る。心臓がうるさい", score: -6, react: "心臓がうるさい感覚、知ってるんですね。", ev: "顔が近づいて思わず目を閉じた経験がある"}
 },
 {
 q: "あなたのちんこは、腟の温かさを知ってる？",
@@ -408,18 +409,34 @@ state.prob = Math.max(2, Math.min(98, state.prob + opt.score));
 animateProb(from, state.prob);
 $("prob-comment").textContent = opt.react;
 setTimeout(function(){
+if (item.gate && which === "a"){ window.location.href = "https://kids.yahoo.co.jp/"; return; }
 state.idx++;
 if (state.idx >= QUESTIONS.length){ showResult();}
 else { renderQuestion();}
 }, 950);
 }
 
+function showAgeGateResult(){
+show("result");
+var stamp = $("stamp");
+stamp.className = "stamp pop gray";
+$("stamp-big").textContent = "18歳";
+$("stamp-small").textContent = "未満ですね";
+$("final-prob").textContent = "—";
+$("result-desc").textContent = "当たってましたね。このゲームは18歳以上の人向けなので、判定はここまでです。また大人になったら遊びに来てください。";
+$("evidence-title").textContent = "判定は行いません";
+$("evidence-list").innerHTML = '<li><span class="no">Q1</span><span>あなたは18歳未満だ —— 当たり</span></li>';
+finalText = "\n「あなたは18歳未満だ」——当たりでした。判定はここまでです。\n#童貞かどうか当てます";
+$("btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(finalText + "\nhttps://moco-museai.github.io/doutei-atemasu/");
+$("copied-msg").textContent = "";
+}
+
 function verdict(prob){
-if (prob >= 72) return { big: "童貞", small: "です", cls: "", desc: "最初の4問は、ふわっとした手がかりだけでした。でも最後の1問——あそこで確信が持てました。正直に「知らない」と答えた時点で、判定は決まりました。"};
+if (prob >= 72) return { big: "童貞", small: "です", cls: "", desc: "最初の数問は、ふわっとした手がかりだけでした。でも最後の1問——あそこで確信が持てました。正直に「知らない」と答えた時点で、判定は決まりました。"};
 if (prob >= 58) return { big: "童貞", small: "の可能性大", cls: "", desc: "経験者の回答もいくつかありましたが、決定的なところで理想と現実がズレていました。女の子の現実を知っているかどうか——その分かれ目で、だいたいこちら側に倒れています。"};
 if (prob >= 43) return { big: "判定", small: "グレーゾーン", cls: "gray", desc: "正直に言います。かなり迷いました。現実を知っている回答と、まだ理想の中にいる回答が半々です。経験が浅いのか、遠い昔の話なのか——この5問では断定できませんでした。ただ、気配はあります。"};
-if (prob >= 28) return { big: "童貞", small: "じゃなさそう", cls: "clean", desc: "最初の4問では、まだふわっとしていました。でも最後の1問の答えで、確信が持てました。経験の記憶は、そこにちゃんとありました。"};
-return { big: "童貞", small: "じゃありません", cls: "clean", desc: "断言します。最後の1問に即答できるのは、知っている人だけです。最初の4問のふわっとした手がかりと合わせて、勝負ありでした。"};
+if (prob >= 28) return { big: "童貞", small: "じゃなさそう", cls: "clean", desc: "最初の数問では、まだふわっとしていました。でも最後の1問の答えで、確信が持てました。経験の記憶は、そこにちゃんとありました。"};
+return { big: "童貞", small: "じゃありません", cls: "clean", desc: "断言します。最後の1問に即答できるのは、知っている人だけです。最初の数問のふわっとした手がかりと合わせて、勝負ありでした。"};
 }
 
 var finalText = "";
