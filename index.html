@@ -230,14 +230,14 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <h1>童貞かどうか、<br><span class="accent">当てます。</span></h1>
 <p class="lead">
 直接は聞きません。休日の過ごし方、女の子との距離感、そして<strong>「女の子の現実を知っているか」</strong>——。
-そういう、最初に1つ当ててから、ふわっとした質問を4つ、最後に急な本題を1つ出すだけです。
+そういう、最初に1つ当ててから、ふわっとした質問を3つ、最後に急な本題を1つ出すだけです。
 でも、答え終わる頃にはだいたい分かります。
 </p>
 
 <div class="how">
 <h2>遊び方</h2>
 <ol>
-<li>2択の質問に、正直に答えていく（全6問）</li>
+<li>2択の質問に、正直に答えていく（全5問）</li>
 <li>答えるたびに「童貞確率」メーターが動く</li>
 <li>最後に判定と、その根拠を3つ発表します</li>
 </ol>
@@ -247,7 +247,7 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <span class="chip">女の子もオナラをする？</span>
 <span class="chip">あなたは18歳未満だ</span>
 <span class="chip">バレンタインにチョコを貰った？</span>
-<span class="chip">告白されたことがある？</span>
+<span class="chip">告白、した？された？</span>
 </div>
 
 <button class="start-btn" id="btn-start" type="button">判定をはじめる</button>
@@ -267,7 +267,7 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 </div>
 
 <div class="qmeta">
-<span class="qcount">Q <b id="q-now">1</b> / 6</span>
+<span class="qcount">Q <b id="q-now">1</b> / 5</span>
 <span class="dots" id="dots"></span>
 </div>
 
@@ -338,16 +338,10 @@ a: { t: "ない。義理すらない", s: "2月14日は普通の日だった", s
 b: { t: "ある", s: "手作りだった気がする", score: -5, react: "手作り、ね。メモしておきます。", ev: "バレンタインに手作りチョコを貰ったことがある"}
 },
 {
-q: "告白されたことがある？",
-sub: "された側の話です。する側じゃなくて。",
-a: { t: "ない", s: "そういう場面が来なかった", score: 5, react: "来なかった、か。なるほど。", ev: "告白されたことがない"},
-b: { t: "ある", s: "急に呼び出されて、ドキドキした", score: -5, react: "呼び出される感覚、知ってるんですね。", ev: "告白されたことがある"}
-},
-{
-q: "告白したことがある？",
-sub: "今度は、する側の話です。",
-a: { t: "ない", s: "気持ちを言葉にしたことがない", score: 5, react: "したことも、されたことも…なるほど。", ev: "告白したことがない"},
-b: { t: "ある", s: "振られたかどうかは、別として", score: -5, react: "「振られたかどうかは別として」が経験者っぽい。", ev: "告白したことがある"}
+q: "告白、したことがある？されたことがある？",
+sub: "どっちかだけでも、両方でも。",
+a: { t: "どっちもない", s: "したことも、されたこともない", score: 10, react: "どっちも、か…。メモが止まりません。", ev: "告白したことも、されたこともない"},
+b: { t: "どっちかはある", s: "両方ある、という人もいるはず", score: -10, react: "どっちかはある、ね。経験の入口には立ってます。", ev: "告白したこと、または告白されたことがある"}
 },
 {
 q: "「女の子はオナラをしない」——本気でそう思ってる？",
@@ -554,7 +548,7 @@ ctx.font = "900 36px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillText("童貞確率 " + prob + "%", 600, 545);
 ctx.font = "500 22px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillStyle = dark? "#c9b8ab": "#5c534c";
-ctx.fillText("2択×6問の診断", 600, 588);
+ctx.fillText("2択×5問の診断", 600, 588);
 var a = document.createElement("a");
 a.download = "doutei-hantei.png";
 a.href = c.toDataURL("image/png");
