@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <title>童貞かどうか、当てます</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,36 +12,36 @@
 <style>
 button, [role="button"], a.btn { min-height: 3rem;}
 :root{
---paper:#fffaf0;
---paper-2:#fff2d9;
---card:#ffffff;
---ink:#1c1714;
---ink-soft:#5c534c;
---line:#e8ddd0;
---vermillion:#d9381e;
---vermillion-dark:#b92a14;
---vermillion-soft:#ffe9e3;
---teal:#0f766e;
---teal-soft:#e0f2f1;
---gold:#b7791f;
---shadow:0 18px 40px rgba(60,30,10,.14);
+--paper:#170d12;
+--paper-2:#26121c;
+--card:#221118;
+--ink:#f9ece7;
+--ink-soft:#d9b3ab;
+--line:#4d2838;
+--vermillion:#f0437f;
+--vermillion-dark:#d12a63;
+--vermillion-soft:#3d1226;
+--teal:#d9a441;
+--teal-soft:#2e2110;
+--gold:#d9a441;
+--shadow:0 18px 40px rgba(0,0,0,.5);
 --radius:20px;
 }
 @media (prefers-color-scheme: dark){
 :root{
---paper:#171210;
---paper-2:#201815;
---card:#241c18;
---ink:#f5ece3;
---ink-soft:#c9b8ab;
---line:#3d2f28;
---vermillion:#ff5a3c;
---vermillion-dark:#ff7a5f;
---vermillion-soft:#3a1f18;
---teal:#2dd4bf;
---teal-soft:#12302c;
---gold:#eab308;
---shadow:0 18px 40px rgba(0,0,0,.45);
+--paper:#170d12;
+--paper-2:#26121c;
+--card:#221118;
+--ink:#f9ece7;
+--ink-soft:#d9b3ab;
+--line:#4d2838;
+--vermillion:#f0437f;
+--vermillion-dark:#ff6b9d;
+--vermillion-soft:#3d1226;
+--teal:#d9a441;
+--teal-soft:#2e2110;
+--gold:#d9a441;
+--shadow:0 18px 40px rgba(0,0,0,.5);
 }
 }
 *{box-sizing:border-box}
@@ -101,7 +101,7 @@ margin-top:24px;width:100%;border:none;cursor:pointer;
 background:var(--vermillion);color:#fff;
 font-family:inherit;font-weight:900;font-size:19px;letter-spacing:.04em;
 padding:18px 20px;border-radius:16px;
-box-shadow:0 12px 24px rgba(217,56,30,.32);
+box-shadow:0 12px 24px rgba(240,67,127,.35);
 transition:transform.15s ease, background.15s ease;
 }
 .start-btn:hover{background:var(--vermillion-dark)}
@@ -120,7 +120,7 @@ padding:16px 18px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:5;
 .meter-track{height:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
 .meter-fill{
 height:100%;width:50%;border-radius:999px;
-background:repeating-linear-gradient(-45deg, var(--vermillion) 0 10px, #e8502f 10px 20px);
+background:repeating-linear-gradient(-45deg, var(--vermillion) 0 10px, #ff7aa5 10px 20px);
 transition:width.7s cubic-bezier(.22,1,.36,1);
 }
 .meter-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:6px;font-weight:700}
@@ -164,7 +164,7 @@ padding:28px 22px 24px;text-align:center;position:relative;overflow:hidden;
 }
 .result-card::before{
 content:"";position:absolute;inset:0 0 auto 0;height:6px;
-background:repeating-linear-gradient(-45deg, var(--vermillion) 0 12px, #e8502f 12px 24px);
+background:repeating-linear-gradient(-45deg, var(--vermillion) 0 12px, #ff7aa5 12px 24px);
 }
 .result-label{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--ink-soft);margin-top:6px}
 .stamp{
@@ -229,9 +229,8 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <span class="kicker">2択で当てる診断ゲーム</span>
 <h1>童貞かどうか、<br><span class="accent">当てます。</span></h1>
 <p class="lead">
-直接は聞きません。休日の過ごし方、女の子との距離感、そして<strong>「女の子の現実を知っているか」</strong>——。
-そういう、最初に1つ当ててから、ふわっとした質問を3つ、最後に急な本題を1つ出すだけです。
-でも、答え終わる頃にはだいたい分かります。
+直接は聞きません。でも、2択に答えていくうちに、だんだん<strong>隠しきれなくなります</strong>。
+答え終わる頃には——あなたのこと、だいたい分かってしまいます。
 </p>
 
 <div class="how">
@@ -241,13 +240,6 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <li>答えるたびに「童貞確率」メーターが動く</li>
 <li>最後に判定と、その根拠を3つ発表します</li>
 </ol>
-</div>
-
-<div class="examples" aria-hidden="true">
-<span class="chip">女の子もオナラをする？</span>
-<span class="chip">あなたは18歳未満だ</span>
-<span class="chip">バレンタインにチョコを貰った？</span>
-<span class="chip">告白、した？された？</span>
 </div>
 
 <button class="start-btn" id="btn-start" type="button">判定をはじめる</button>
@@ -418,7 +410,11 @@ btn.classList.add("picked");
 $("choice-a").disabled = true; $("choice-b").disabled = true;
 state.picked.push({ q: state.idx + 1, opt: opt});
 var from = state.prob;
+if (state.idx === QUESTIONS.length - 1){
+state.prob = opt.score > 0? 100: 0;
+} else {
 state.prob = Math.max(2, Math.min(98, state.prob + opt.score));
+}
 animateProb(from, state.prob);
 $("prob-comment").textContent = opt.react;
 setTimeout(function(){
@@ -519,20 +515,19 @@ document.body.removeChild(ta);
 $("btn-img").addEventListener("click", function(){
 var c = $("share-canvas"), ctx = c.getContext("2d");
 var prob = state.prob, v = verdict(prob);
-var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-ctx.fillStyle = dark? "#241c18": "#fffaf0"; ctx.fillRect(0, 0, 1200, 630);
-ctx.fillStyle = "#d9381e"; ctx.fillRect(0, 0, 1200, 14);
-ctx.fillStyle = dark? "#f5ece3": "#1c1714";
+ctx.fillStyle = "#221118"; ctx.fillRect(0, 0, 1200, 630);
+ctx.fillStyle = "#f0437f"; ctx.fillRect(0, 0, 1200, 14);
+ctx.fillStyle = "#f9ece7";
 ctx.textAlign = "center";
 ctx.font = "700 34px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillText("童貞かどうか、当てます", 600, 92);
 ctx.font = "900 30px 'Zen Kaku Gothic New', sans-serif";
-ctx.fillStyle = "#d9381e";
+ctx.fillStyle = "#f0437f";
 ctx.fillText("—— 判 定 ——", 600, 150);
 // stamp circle
 ctx.save();
 ctx.translate(600, 330); ctx.rotate(-0.12);
-ctx.strokeStyle = (v.cls === "clean")? "#0f766e": (v.cls === "gray"? "#b7791f": "#d9381e");
+ctx.strokeStyle = (v.cls === "clean")? "#d9a441": (v.cls === "gray"? "#b7791f": "#f0437f");
 ctx.lineWidth = 8;
 ctx.beginPath(); ctx.arc(0, 0, 128, 0, Math.PI * 2); ctx.stroke();
 ctx.lineWidth = 2;
@@ -543,11 +538,11 @@ ctx.fillText(v.big, 0, 8);
 ctx.font = "800 30px 'Shippori Mincho B1', serif";
 ctx.fillText(v.small, 0, 58);
 ctx.restore();
-ctx.fillStyle = dark? "#f5ece3": "#1c1714";
+ctx.fillStyle = "#f9ece7";
 ctx.font = "900 36px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillText("童貞確率 " + prob + "%", 600, 545);
 ctx.font = "500 22px 'Zen Kaku Gothic New', sans-serif";
-ctx.fillStyle = dark? "#c9b8ab": "#5c534c";
+ctx.fillStyle = "#d9b3ab";
 ctx.fillText("2択×5問の診断", 600, 588);
 var a = document.createElement("a");
 a.download = "doutei-hantei.png";
