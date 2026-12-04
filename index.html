@@ -214,6 +214,11 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 @media (prefers-reduced-motion: reduce){
 *{animation:none!important;transition:none!important}
 }
+
+.affiliate{margin:18px auto 0;max-width:46ch;border:1.5px dashed var(--vermillion);border-radius:12px;padding:14px 16px;text-align:center}
+.affiliate h3{font-size:14px;letter-spacing:.1em;margin:0 0 8px;color:var(--ink)}
+.affiliate p{font-size:13.5px;line-height:1.8;color:var(--ink-soft);margin:0 0 10px}
+.affiliate .aff-note{font-size:11.5px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -225,14 +230,14 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <h1>童貞かどうか、<br><span class="accent">当てます。</span></h1>
 <p class="lead">
 直接は聞きません。休日の過ごし方、女の子との距離感、そして<strong>「女の子の現実を知っているか」</strong>——。
-そういう、最初に1つ当ててから、ふわっとした質問を3つ、最後に急な本題を1つ出すだけです。
+そういう、最初に1つ当ててから、ふわっとした質問を4つ、最後に急な本題を1つ出すだけです。
 でも、答え終わる頃にはだいたい分かります。
 </p>
 
 <div class="how">
 <h2>遊び方</h2>
 <ol>
-<li>2択の質問に、正直に答えていく（全5問）</li>
+<li>2択の質問に、正直に答えていく（全6問）</li>
 <li>答えるたびに「童貞確率」メーターが動く</li>
 <li>最後に判定と、その根拠を3つ発表します</li>
 </ol>
@@ -262,7 +267,7 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 </div>
 
 <div class="qmeta">
-<span class="qcount">Q <b id="q-now">1</b> / 5</span>
+<span class="qcount">Q <b id="q-now">1</b> / 6</span>
 <span class="dots" id="dots"></span>
 </div>
 
@@ -292,6 +297,14 @@ footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);
 <div class="evidence">
 <h3 id="evidence-title">そう判断した根拠</h3>
 <ul id="evidence-list"></ul>
+</div>
+
+<div class="affiliate">
+<h3>卒業したい人へ</h3>
+<p>判定はネタでも、行動は本気でいいんです。次の一歩は、マッチングアプリから。</p>
+<!-- AFFILIATE_LINK: replace the href below with the ASP affiliate link when issued -->
+<a class="btn" id="btn-affiliate" href="https://www.pairs.lv/" target="_blank" rel="noopener sponsored">マッチングアプリを見てみる</a>
+<p class="aff-note">※広告リンクです</p>
 </div>
 <div class="actions">
 <a class="btn x" id="btn-x" href="#" target="_blank" rel="noopener">𝕏 に結果をポストする</a>
@@ -329,6 +342,12 @@ q: "告白されたことがある？",
 sub: "された側の話です。する側じゃなくて。",
 a: { t: "ない", s: "そういう場面が来なかった", score: 5, react: "来なかった、か。なるほど。", ev: "告白されたことがない"},
 b: { t: "ある", s: "急に呼び出されて、ドキドキした", score: -5, react: "呼び出される感覚、知ってるんですね。", ev: "告白されたことがある"}
+},
+{
+q: "告白したことがある？",
+sub: "今度は、する側の話です。",
+a: { t: "ない", s: "気持ちを言葉にしたことがない", score: 5, react: "したことも、されたことも…なるほど。", ev: "告白したことがない"},
+b: { t: "ある", s: "振られたかどうかは、別として", score: -5, react: "「振られたかどうかは別として」が経験者っぽい。", ev: "告白したことがある"}
 },
 {
 q: "「女の子はオナラをしない」——本気でそう思ってる？",
@@ -535,7 +554,7 @@ ctx.font = "900 36px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillText("童貞確率 " + prob + "%", 600, 545);
 ctx.font = "500 22px 'Zen Kaku Gothic New', sans-serif";
 ctx.fillStyle = dark? "#c9b8ab": "#5c534c";
-ctx.fillText("2択×5問の診断", 600, 588);
+ctx.fillText("2択×6問の診断", 600, 588);
 var a = document.createElement("a");
 a.download = "doutei-hantei.png";
 a.href = c.toDataURL("image/png");
