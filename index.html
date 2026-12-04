@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>童貞かどうか、当てます</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+button, [role="button"], a.btn { min-height: 3rem;}
+:root{
+--paper:#fffaf0;
+--paper-2:#fff2d9;
+--card:#ffffff;
+--ink:#1c1714;
+--ink-soft:#5c534c;
+--line:#e8ddd0;
+--vermillion:#d9381e;
+--vermillion-dark:#b92a14;
+--vermillion-soft:#ffe9e3;
+--teal:#0f766e;
+--teal-soft:#e0f2f1;
+--gold:#b7791f;
+--shadow:0 18px 40px rgba(60,30,10,.14);
+--radius:20px;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--paper:#171210;
+--paper-2:#201815;
+--card:#241c18;
+--ink:#f5ece3;
+--ink-soft:#c9b8ab;
+--line:#3d2f28;
+--vermillion:#ff5a3c;
+--vermillion-dark:#ff7a5f;
+--vermillion-soft:#3a1f18;
+--teal:#2dd4bf;
+--teal-soft:#12302c;
+--gold:#eab308;
+--shadow:0 18px 40px rgba(0,0,0,.45);
+}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+font-family:"Zen Kaku Gothic New", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+background:
+radial-gradient(900px 500px at 15% -5%, var(--vermillion-soft), transparent 60%),
+radial-gradient(700px 500px at 95% 10%, var(--teal-soft), transparent 55%),
+var(--paper);
+color:var(--ink);
+min-height:100dvh;
+-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+/* ---------- start ---------- */
+.kicker{
+display:inline-flex;align-items:center;gap:8px;
+font-size:12px;font-weight:900;letter-spacing:.14em;
+color:var(--vermillion);text-transform:uppercase;
+border:1.5px solid var(--vermillion);border-radius:999px;padding:6px 12px;
+background:var(--card);
+}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--vermillion)}
+h1{
+font-family:"Shippori Mincho B1", serif;
+font-weight:800;
+font-size:clamp(38px,9vw,58px);
+line-height:1.08;letter-spacing:.01em;
+margin:18px 0 6px;
+}
+h1.accent{color:var(--vermillion);position:relative;white-space:nowrap}
+.lead{font-size:16px;line-height:1.85;color:var(--ink-soft);margin:14px 0 0;font-weight:500}
+.lead strong{color:var(--ink)}
+.how{
+margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:18px 18px 6px;box-shadow:var(--shadow);
+}
+.how h2{font-size:13px;letter-spacing:.12em;margin:0 0 12px;color:var(--ink-soft)}
+.how ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.how li{
+counter-increment:step;display:flex;gap:12px;align-items:flex-start;
+padding:10px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.7;font-weight:500;
+}
+.how li:first-of-type{border-top:none}
+.how li::before{
+content:counter(step);flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:2px;
+}
+.examples{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+font-size:12.5px;font-weight:700;background:var(--paper-2);border:1px solid var(--line);
+padding:7px 11px;border-radius:999px;color:var(--ink-soft);
+}
+.start-btn{
+margin-top:24px;width:100%;border:none;cursor:pointer;
+background:var(--vermillion);color:#fff;
+font-family:inherit;font-weight:900;font-size:19px;letter-spacing:.04em;
+padding:18px 20px;border-radius:16px;
+box-shadow:0 12px 24px rgba(217,56,30,.32);
+transition:transform.15s ease, background.15s ease;
+}
+.start-btn:hover{background:var(--vermillion-dark)}
+.start-btn:active{transform:scale(.985)}
+.note{margin-top:12px;text-align:center;font-size:12px;color:var(--ink-soft);line-height:1.7}
+/* ---------- quiz ---------- */
+.hidden{display:none!important}
+.meter-card{
+background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+padding:16px 18px;box-shadow:var(--shadow);position:sticky;top:12px;z-index:5;
+}
+.meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.meter-label{font-size:12px;font-weight:900;letter-spacing:.12em;color:var(--ink-soft)}
+.meter-num{font-family:"Shippori Mincho B1",serif;font-size:34px;font-weight:800;line-height:1}
+.meter-num small{font-size:16px;color:var(--ink-soft)}
+.meter-track{height:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+.meter-fill{
+height:100%;width:50%;border-radius:999px;
+background:repeating-linear-gradient(-45deg, var(--vermillion) 0 10px, #e8502f 10px 20px);
+transition:width.7s cubic-bezier(.22,1,.36,1);
+}
+.meter-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);margin-top:6px;font-weight:700}
+.meter-comment{margin-top:10px;font-size:13.5px;font-weight:700;min-height:1.5em;color:var(--vermillion)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 10px}
+.qcount{font-size:13px;font-weight:900;letter-spacing:.1em;color:var(--ink-soft)}
+.qcount b{color:var(--vermillion);font-size:16px}
+.dots{display:flex;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dot.done{background:var(--vermillion)}
+.dot.now{background:var(--ink);transform:scale(1.25)}
+.question{
+font-family:"Shippori Mincho B1",serif;font-weight:700;
+font-size:clamp(23px,6vw,30px);line-height:1.5;margin:0 0 6px;min-height:2.9em;
+}
+.qsub{font-size:13.5px;color:var(--ink-soft);line-height:1.7;margin:0 0 20px;min-height:1.6em}
+.choices{display:grid;gap:12px}
+.choice{
+text-align:left;width:100%;cursor:pointer;font-family:inherit;
+background:var(--card);border:2px solid var(--line);border-radius:16px;
+padding:18px 18px;display:flex;gap:14px;align-items:flex-start;
+transition:border-color.15s ease, transform.15s ease, background.15s ease;
+}
+.choice:hover{border-color:var(--ink)}
+.choice:active{transform:scale(.99)}
+.choice.ab{
+flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);
+display:grid;place-items:center;font-weight:900;font-size:14px;margin-top:1px;
+}
+.choice.ct{font-size:16.5px;font-weight:700;line-height:1.65}
+.choice.cs{display:block;font-size:12.5px;font-weight:500;color:var(--ink-soft);margin-top:3px;line-height:1.6}
+.choice.picked{border-color:var(--vermillion);background:var(--vermillion-soft)}
+.choice.picked.ab{background:var(--vermillion);border-color:var(--vermillion);color:#fff}
+.choice:disabled{cursor:default;opacity:.92}
+.fade-in{animation:fadeSlide.35s ease both}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- result ---------- */
+.result-card{
+background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+padding:28px 22px 24px;text-align:center;position:relative;overflow:hidden;
+}
+.result-card::before{
+content:"";position:absolute;inset:0 0 auto 0;height:6px;
+background:repeating-linear-gradient(-45deg, var(--vermillion) 0 12px, #e8502f 12px 24px);
+}
+.result-label{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--ink-soft);margin-top:6px}
+.stamp{
+display:inline-grid;place-items:center;
+width:196px;height:196px;border-radius:50%;
+border:5px solid var(--vermillion);color:var(--vermillion);
+font-family:"Shippori Mincho B1",serif;font-weight:800;
+margin:18px auto 6px;position:relative;
+transform:rotate(-7deg);
+padding:18px;text-align:center;line-height:1.25;
+}
+.stamp::after{content:"";position:absolute;inset:7px;border:1.5px solid var(--vermillion);border-radius:50%;opacity:.55}
+.stamp .big{font-size:36px;display:block}
+.stamp .small{font-size:15px;display:block;margin-top:4px;letter-spacing:.08em}
+.stamp.clean{border-color:var(--teal);color:var(--teal)}
+.stamp.clean::after{border-color:var(--teal)}
+.stamp.gray{border-color:var(--gold);color:var(--gold)}
+.stamp.gray::after{border-color:var(--gold)}
+.stamp.pop{animation:stampIn.45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{from{opacity:0;transform:rotate(-7deg) scale(1.7)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+.result-prob{font-size:15px;font-weight:900;margin-top:10px}
+.result-prob b{font-family:"Shippori Mincho B1",serif;font-size:26px;color:var(--vermillion)}
+.result-desc{font-size:14.5px;line-height:1.9;color:var(--ink-soft);margin:12px auto 0;max-width:46ch;text-align:left}
+.evidence{margin-top:20px;text-align:left}
+.evidence h3{font-size:13px;letter-spacing:.12em;color:var(--ink-soft);margin:0 0 10px}
+.evidence ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.evidence li{
+display:flex;gap:10px;align-items:flex-start;background:var(--paper-2);
+border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;font-weight:500;
+}
+.evidence li.no{
+flex:0 0 auto;font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(--vermillion);font-size:15px;margin-top:1px;
+}
+.actions{display:grid;gap:10px;margin-top:22px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+font-family:inherit;font-weight:900;font-size:15.5px;cursor:pointer;text-decoration:none;
+border-radius:14px;padding:14px 18px;border:2px solid var(--ink);
+background:var(--card);color:var(--ink);transition:transform.15s ease, background.15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.x{background:#000;color:#fff;border-color:#000}
+@media (prefers-color-scheme: dark){.btn.x{background:#fff;color:#000;border-color:#fff}}
+.copied{font-size:12.5px;color:var(--teal);font-weight:700;min-height:1.4em;text-align:center}
+footer{margin-top:28px;text-align:center;font-size:11.5px;color:var(--ink-soft);line-height:1.8}
+@media (prefers-reduced-motion: reduce){
+*{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== START ===== -->
+<section id="screen-start">
+<span class="kicker">2択で当てる診断ゲーム</span>
+<h1>童貞かどうか、<br><span class="accent">当てます。</span></h1>
+<p class="lead">
+直接は聞きません。休日の過ごし方、女の子との距離感、そして<strong>「女の子の現実を知っているか」</strong>——。
+そういう、やんわりした質問を12問出すだけです。
+でも、答え終わる頃にはだいたい分かります。
+</p>
+
+<div class="how">
+<h2>遊び方</h2>
+<ol>
+<li>2択の質問に、正直に答えていく（全12問）</li>
+<li>答えるたびに「童貞確率」メーターが動く</li>
+<li>最後に判定と、その根拠を3つ発表します</li>
+</ol>
+</div>
+
+<div class="examples" aria-hidden="true">
+<span class="chip">女の子もオナラをする？</span>
+<span class="chip">顔が近すぎて目を閉じたことがある？</span>
+<span class="chip">夜中までLINEが止まらなかった？</span>
+<span class="chip">帰り道、わざと遠回りした？</span>
+</div>
+
+<button class="start-btn" id="btn-start" type="button">判定をはじめる</button>
+<p class="note">※ ネタ診断です。当たっても怒らない人だけどうぞ。<br>回答はこの画面の中だけで処理され、どこにも送信されません。</p>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="screen-quiz" class="hidden" aria-live="polite">
+<div class="meter-card">
+<div class="meter-top">
+<span class="meter-label">童貞確率</span>
+<span class="meter-num"><span id="prob-num">50</span><small>%</small></span>
+</div>
+<div class="meter-track"><div class="meter-fill" id="prob-fill"></div></div>
+<div class="meter-scale"><span>童貞じゃない</span><span>童貞</span></div>
+<p class="meter-comment" id="prob-comment">まだ何も分かりません。様子を見ています…</p>
+</div>
+
+<div class="qmeta">
+<span class="qcount">Q <b id="q-now">1</b> / 12</span>
+<span class="dots" id="dots"></span>
+</div>
+
+<div id="q-body" class="fade-in">
+<h2 class="question" id="q-text"></h2>
+<p class="qsub" id="q-sub"></p>
+<div class="choices">
+<button class="choice" id="choice-a" type="button">
+<span class="ab">A</span>
+<span><span class="ct" id="ct-a"></span><span class="cs" id="cs-a"></span></span>
+</button>
+<button class="choice" id="choice-b" type="button">
+<span class="ab">B</span>
+<span><span class="ct" id="ct-b"></span><span class="cs" id="cs-b"></span></span>
+</button>
+</div>
+</div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section id="screen-result" class="hidden">
+<div class="result-card">
+<p class="result-label">—— 判定 ——</p>
+<div class="stamp" id="stamp"><span><span class="big" id="stamp-big">童貞</span><span class="small" id="stamp-small">です</span></span></div>
+<p class="result-prob">童貞確率 <b id="final-prob">0%</b></p>
+<p class="result-desc" id="result-desc"></p>
+<div class="evidence">
+<h3 id="evidence-title">そう判断した根拠</h3>
+<ul id="evidence-list"></ul>
+</div>
+<div class="actions">
+<a class="btn x" id="btn-x" href="#" target="_blank" rel="noopener">𝕏 に結果をポストする</a>
+<button class="btn" id="btn-copy" type="button">結果テキストをコピー</button>
+<button class="btn" id="btn-img" type="button">結果画像を保存する</button>
+<button class="btn primary" id="btn-retry" type="button">もう一度判定する</button>
+</div>
+<p class="copied" id="copied-msg"></p>
+</div>
+<footer>この診断はネタです。確率も根拠も、あなたの回答からの推測にすぎません。<br>当たっていたら、笑ってシェアしてください。</footer>
+</section>
+
+</div>
+
+<canvas id="share-canvas" width="1200" height="630" class="hidden"></canvas>
+
+<script>
+// score: プラス = 童貞寄り / マイナス = 童貞じゃない寄り
+var QUESTIONS = [
+{
+q: "予定のない休日、昼間はどう過ごすことが多い？",
+sub: "まずは生活の様子から聞かせてください。",
+a: { t: "家で完結する", s: "ゲーム、アニメ、動画。気づけば夕方", score: 7, react: "インドア全開ですね…", ev: "予定のない休日が家で完結している"},
+b: { t: "誰かと出かける約束が入ってる", s: "誘われる側か、誘う側かはともかく", score: -6, react: "外に出る習慣がある人は強い。", ev: "休日に人と出かける約束が自然に入っている"}
+},
+{
+q: "女の子の前だと、自分の喋りはどうなる？",
+sub: "緊張、しますか？",
+a: { t: "いつもの半分も喋れない", s: "頭の中では喋れてるんだけど…", score: 8, react: "その緊張感、伝わってきます。", ev: "女の子の前で緊張して喋れなくなる自覚がある"},
+b: { t: "意外と普通に喋れる", s: "むしろ聞き役に回ることが多い", score: -7, react: "聞き役に回れるのは経験値の証拠。", ev: "女の子の前でも自然に振る舞える"}
+},
+{
+q: "「女の子はオナラをしない」——本気でそう思ってる？",
+sub: "ここ、大事な分かれ目です。",
+a: { t: "…え、するの？", s: "今、初めて知った顔をしている", score: 13, react: "…その反応が答えです。", ev: "女の子もオナラをすることを知らなかった"},
+b: { t: "するよ。当たり前じゃん", s: "人間だもの。ゲップもする", score: -12, react: "現実を知っている人の答え方だ。", ev: "女の子もオナラをする、という現実を知っている"}
+},
+{
+q: "帰り道、わざと遠回りをしたことがある？",
+sub: "最短ルートじゃない道を選んだ、あの感じです。",
+a: { t: "ない。最短ルート派", s: "遠回りする理由がない", score: 7, react: "合理的なのはいいことです。ええ。", ev: "誰かと長くいたくて遠回りした経験がない"},
+b: { t: "ある", s: "少しでも長く一緒にいたくて", score: -11, react: "あの遠回り、経験者しか知らないやつ。", ev: "一緒にいたくて帰り道を遠回りしたことがある"}
+},
+{
+q: "女の子にも、普通に毛が生える。それ、知ってた？",
+sub: "理想と現実の話です。",
+a: { t: "知らなかった…", s: "女の子はつるつるなものだと", score: 12, react: "理想の中の女の子像、そのままですね。", ev: "女の子にも毛が生えることを知らなかった"},
+b: { t: "知ってる", s: "現実だもの。処理も大変らしい", score: -12, react: "「処理が大変」まで知ってるのは強い。", ev: "女の子の体の現実的なところを知っている"}
+},
+{
+q: "夜中までLINEが止まらなかった相手は、どっちが多い？",
+sub: "眠いのに、切れなかったあの夜のことです。",
+a: { t: "男友達・ゲーム仲間", s: "通話しながらゲーム、が定番", score: 7, react: "そっちの夜更かしは充実してそう。", ev: "夜更かしの相手は男友達やゲーム仲間が中心"},
+b: { t: "女の子", s: "眠いのに切りたくなかった", score: -11, react: "「切りたくない」は経験者の感情です。", ev: "女の子と夜中までやり取りが止まらなかったことがある"}
+},
+{
+q: "顔が近すぎて、思わず目を閉じたことがある？",
+sub: "…何の話か、分かりますか？",
+a: { t: "ない。何の話？", s: "近づく場面がまず思い浮かばない", score: 13, react: "「何の話？」が一番正直な答えでした。", ev: "顔が近づいて目を閉じるような場面を経験していない"},
+b: { t: "ある", s: "あれは焦る。心臓がうるさい", score: -13, react: "心臓がうるさい感覚まで言語化できてる。", ev: "顔が近づいて思わず目を閉じた経験がある"}
+},
+{
+q: "2人で見た映画、内容が頭に入らなかったことがある？",
+sub: "映画は面白かったはずなのに、というやつです。",
+a: { t: "ない。映画は映画", s: "集中して観るタイプ", score: 7, react: "映画への集中力は見事です。", ev: "2人で観た映画で隣が気になった経験がない"},
+b: { t: "ある", s: "隣が気になって、それどころじゃなかった", score: -11, react: "それどころじゃなかった、ね。分かります。", ev: "2人きりの場面で相手が気になって集中できなかったことがある"}
+},
+{
+q: "女の子の寝顔って、どんなイメージ？",
+sub: "正直なイメージでどうぞ。",
+a: { t: "天使みたいなんでしょ", s: "すやすや、かわいい感じ", score: 10, react: "天使…。理想がまだ綺麗なままです。", ev: "女の子の寝顔を「天使」と理想化している"},
+b: { t: "いびきもかくし、普通の人間", s: "よだれも出るし、寝相もすごい", score: -11, react: "寝相まで知ってるのは、見た人の答え。", ev: "女の子の寝顔の現実（いびき・寝相）を知っている"}
+},
+{
+q: "女の子へのプレゼント、選ぶときは？",
+sub: "誕生日や記念日の話です。",
+a: { t: "何をあげればいいか全く分からない", s: "そもそも渡す相手の場面が少ない", score: 7, react: "場面そのものが少ない、と。", ev: "女の子にプレゼントを渡す場面に慣れていない"},
+b: { t: "相手が欲しがってたものを覚えてる", s: "会話の中で出たやつをメモしてる", score: -9, react: "メモしてる時点で、かなりやってます。", ev: "相手の欲しいものを覚えてプレゼントに活かせる"}
+},
+{
+q: "「彼女の家に初めて行く日」を想像すると？",
+sub: "想像でいいので、正直に。",
+a: { t: "緊張で何も手につかないと思う", s: "玄関で固まる未来が見える", score: 8, react: "玄関で固まる未来、鮮明ですね。", ev: "彼女の家に行く場面がまだ想像の世界の出来事"},
+b: { t: "手土産と身だしなみをチェックする", s: "爪と、靴下の穴は特に", score: -10, react: "靴下の穴チェックは実践者の知恵。", ev: "彼女の家に行く際の作法が身についている"}
+},
+{
+q: "最後に、正直に答えてください。キスの味って——",
+sub: "これが最後の質問です。",
+a: { t: "…何味なの？", s: "味がするものなの？", score: 14, react: "その質問自体が、答えになりました。", ev: "キスの味が何味か、本気で分からない"},
+b: { t: "味というか、そういうのじゃない", s: "味で語るものではない気がする", score: -14, react: "「そういうのじゃない」と言えるのは、した人だけ。", ev: "キスを「味で語るものじゃない」と感覚で知っている"}
+}
+];
+
+var state = { idx: 0, prob: 50, picked: [], locked: false};
+var $ = function(id){ return document.getElementById(id);};
+var screens = { start: $("screen-start"), quiz: $("screen-quiz"), result: $("screen-result")};
+
+function show(name){
+screens.start.classList.toggle("hidden", name!== "start");
+screens.quiz.classList.toggle("hidden", name!== "quiz");
+screens.result.classList.toggle("hidden", name!== "result");
+window.scrollTo({ top: 0, behavior: "smooth"});
+}
+
+function renderDots(){
+var html = "";
+for (var i = 0; i < QUESTIONS.length; i++){
+var cls = "dot" + (i < state.idx? " done": (i === state.idx? " now": ""));
+html += '<span class="' + cls + '"></span>';
+}
+$("dots").innerHTML = html;
+}
+
+function animateProb(from, to){
+var el = $("prob-num");
+var start = null, dur = 600;
+function step(ts){
+if (!start) start = ts;
+var p = Math.min(1, (ts - start) / dur);
+var v = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3)));
+el.textContent = v;
+if (p < 1) requestAnimationFrame(step);
+}
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = to; return;}
+requestAnimationFrame(step);
+$("prob-fill").style.width = to + "%";
+}
+
+function renderQuestion(){
+var item = QUESTIONS[state.idx];
+state.locked = false;
+$("q-now").textContent = state.idx + 1;
+$("q-text").textContent = item.q;
+$("q-sub").textContent = item.sub;
+$("ct-a").textContent = item.a.t; $("cs-a").textContent = item.a.s;
+$("ct-b").textContent = item.b.t; $("cs-b").textContent = item.b.s;
+var ca = $("choice-a"), cb = $("choice-b");
+ca.classList.remove("picked"); cb.classList.remove("picked");
+ca.disabled = false; cb.disabled = false;
+renderDots();
+var body = $("q-body");
+body.classList.remove("fade-in"); void body.offsetWidth; body.classList.add("fade-in");
+}
+
+function pick(which){
+if (state.locked) return;
+state.locked = true;
+var item = QUESTIONS[state.idx];
+var opt = which === "a"? item.a: item.b;
+var btn = which === "a"? $("choice-a"): $("choice-b");
+btn.classList.add("picked");
+$("choice-a").disabled = true; $("choice-b").disabled = true;
+state.picked.push({ q: state.idx + 1, opt: opt});
+var from = state.prob;
+state.prob = Math.max(2, Math.min(98, state.prob + opt.score));
+animateProb(from, state.prob);
+$("prob-comment").textContent = opt.react;
+setTimeout(function(){
+state.idx++;
+if (state.idx >= QUESTIONS.length){ showResult();}
+else { renderQuestion();}
+}, 950);
+}
+
+function verdict(prob){
+if (prob >= 72) return { big: "童貞", small: "です", cls: "", desc: "12の質問を通して、女の子の「理想の姿」しか見えていない回答が積み重なりました。オナラも、毛も、寝顔の現実も、まだ知識として入っていない。そして最後の質問——キスの味を本気で聞き返した時点で、判定は決まりました。"};
+if (prob >= 58) return { big: "童貞", small: "の可能性大", cls: "", desc: "経験者の回答もいくつかありましたが、決定的なところで理想と現実がズレていました。女の子の現実を知っているかどうか——その分かれ目で、だいたいこちら側に倒れています。"};
+if (prob >= 43) return { big: "判定", small: "グレーゾーン", cls: "gray", desc: "正直に言います。かなり迷いました。現実を知っている回答と、まだ理想の中にいる回答が半々です。経験が浅いのか、遠い昔の話なのか——この12問では断定できませんでした。ただ、気配はあります。"};
+if (prob >= 28) return { big: "童貞", small: "じゃなさそう", cls: "clean", desc: "女の子の現実的な部分を、感覚で知っている回答が目立ちました。遠回りした帰り道、切りたくなかったLINE、頭に入らなかった映画。そういう記憶の断片が、ちゃんと揃っています。"};
+return { big: "童貞", small: "じゃありません", cls: "clean", desc: "断言します。女の子もオナラをするし、毛も生えるし、寝顔もすごいことになる——その現実を「当たり前」と言い切れるのは、見てきた人だけです。そしてキスを「味で語るものじゃない」と言った時点で、勝負ありでした。"};
+}
+
+var finalText = "";
+
+function showResult(){
+show("result");
+var prob = state.prob;
+var v = verdict(prob);
+var stamp = $("stamp");
+stamp.className = "stamp pop " + v.cls;
+$("stamp-big").textContent = v.big;
+$("stamp-small").textContent = v.small;
+$("final-prob").textContent = prob + "%";
+$("result-desc").textContent = v.desc;
+$("evidence-title").textContent = prob >= 43? "そう判断した根拠": "童貞じゃないと判断した根拠";
+
+// 判定方向に最も効いた回答を3つ
+var dir = prob >= 50? 1: -1;
+var sorted = state.picked.slice().sort(function(x, y){
+return (y.opt.score * dir) - (x.opt.score * dir);
+});
+var top = sorted.filter(function(p){ return p.opt.score * dir > 0;}).slice(0, 3);
+if (top.length < 3) top = sorted.slice(0, 3);
+var html = "";
+top.forEach(function(p, i){
+html += '<li><span class="no">証拠' + (i + 1) + '</span><span>Q' + p.q + '：' + p.opt.ev + '</span></li>';
+});
+$("evidence-list").innerHTML = html;
+
+var verdictLine = v.big + v.small;
+finalText = "\n判定は…「" + verdictLine + "」でした。\n童貞確率 " + prob + "%\n根拠：" + top[0].opt.ev;
+$("btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(finalText + "\n#童貞かどうか当てます");
+$("copied-msg").textContent = "";
+}
+
+$("btn-start").addEventListener("click", function(){
+state = { idx: 0, prob: 50, picked: [], locked: false};
+show("quiz");
+$("prob-num").textContent = "50";
+$("prob-fill").style.width = "50%";
+$("prob-comment").textContent = "まだ何も分かりません。様子を見ています…";
+renderQuestion();
+});
+$("choice-a").addEventListener("click", function(){ pick("a");});
+$("choice-b").addEventListener("click", function(){ pick("b");});
+$("btn-retry").addEventListener("click", function(){
+state = { idx: 0, prob: 50, picked: [], locked: false};
+show("quiz");
+$("prob-num").textContent = "50";
+$("prob-fill").style.width = "50%";
+$("prob-comment").textContent = "仕切り直しですね。もう一度、様子を見ます…";
+renderQuestion();
+});
+$("btn-copy").addEventListener("click", function(){
+var done = function(){ $("copied-msg").textContent = "コピーしました。そのまま貼ってシェアできます。";};
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(finalText).then(done, function(){ fallbackCopy(done);});
+} else { fallbackCopy(done);}
+});
+function fallbackCopy(done){
+var ta = document.createElement("textarea");
+ta.value = finalText; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();} catch(e){ $("copied-msg").textContent = "コピーできませんでした。";}
+document.body.removeChild(ta);
+}
+$("btn-img").addEventListener("click", function(){
+var c = $("share-canvas"), ctx = c.getContext("2d");
+var prob = state.prob, v = verdict(prob);
+var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+ctx.fillStyle = dark? "#241c18": "#fffaf0"; ctx.fillRect(0, 0, 1200, 630);
+ctx.fillStyle = "#d9381e"; ctx.fillRect(0, 0, 1200, 14);
+ctx.fillStyle = dark? "#f5ece3": "#1c1714";
+ctx.textAlign = "center";
+ctx.font = "700 34px 'Zen Kaku Gothic New', sans-serif";
+ctx.fillText("童貞かどうか、当てます", 600, 92);
+ctx.font = "900 30px 'Zen Kaku Gothic New', sans-serif";
+ctx.fillStyle = "#d9381e";
+ctx.fillText("—— 判 定 ——", 600, 150);
+// stamp circle
+ctx.save();
+ctx.translate(600, 330); ctx.rotate(-0.12);
+ctx.strokeStyle = (v.cls === "clean")? "#0f766e": (v.cls === "gray"? "#b7791f": "#d9381e");
+ctx.lineWidth = 8;
+ctx.beginPath(); ctx.arc(0, 0, 128, 0, Math.PI * 2); ctx.stroke();
+ctx.lineWidth = 2;
+ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.stroke();
+ctx.fillStyle = ctx.strokeStyle;
+ctx.font = "800 62px 'Shippori Mincho B1', serif";
+ctx.fillText(v.big, 0, 8);
+ctx.font = "800 30px 'Shippori Mincho B1', serif";
+ctx.fillText(v.small, 0, 58);
+ctx.restore();
+ctx.fillStyle = dark? "#f5ece3": "#1c1714";
+ctx.font = "900 36px 'Zen Kaku Gothic New', sans-serif";
+ctx.fillText("童貞確率 " + prob + "%", 600, 545);
+ctx.font = "500 22px 'Zen Kaku Gothic New', sans-serif";
+ctx.fillStyle = dark? "#c9b8ab": "#5c534c";
+ctx.fillText("2択×12問のやんわり診断", 600, 588);
+var a = document.createElement("a");
+a.download = "doutei-hantei.png";
+a.href = c.toDataURL("image/png");
+a.click();
+$("copied-msg").textContent = "結果画像を保存しました。";
+});
+</script>
+</body>
+</html>
