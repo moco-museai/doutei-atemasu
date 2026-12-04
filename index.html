@@ -412,8 +412,10 @@ state.picked.push({ q: state.idx + 1, opt: opt});
 var from = state.prob;
 if (state.idx === QUESTIONS.length - 1){
 state.prob = opt.score > 0? 100: 0;
-} else {
+} else if (state.idx === 0){
 state.prob = Math.max(2, Math.min(98, state.prob + opt.score));
+} else {
+state.prob = Math.max(35, Math.min(65, state.prob + opt.score));
 }
 animateProb(from, state.prob);
 $("prob-comment").textContent = opt.react;
