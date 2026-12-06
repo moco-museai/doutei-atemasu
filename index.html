@@ -4,7 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="favicon.png" />
 <title>童貞かどうか、当てます</title>
 <meta name="description" content="2択の質問に答えるだけ。あたしが、あなたが童貞かどうか当てます。" />
 <meta property="og:type" content="website" />
@@ -489,7 +490,7 @@ html += '<li><span class="no">証拠' + (i + 1) + '</span><span>Q' + p.q + '：'
 $("evidence-list").innerHTML = html;
 
 var verdictLine = v.big + v.small;
-finalText = "\n判定は…「" + verdictLine + "」でした。\n童貞確率 " + prob + "%\n根拠：" + top[0].opt.ev;
+finalText = "\n判定は…「" + verdictLine + "」でした。\n童貞確率 " + prob + ""%;
 $("btn-x").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(finalText + "\n#童貞かどうか当てます");
 $("copied-msg").textContent = "";
 }
